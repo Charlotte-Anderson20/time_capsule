@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a2b" />
+  <title>Dear Tomorrow — Digital Time Capsule</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root {
+      --ink: #172238; --muted: #788397; --paper: #fbfaf7; --line: #e9e8e2;
+      --navy: #17243a; --gold: #d5ad70; --lavender: #e9e8f7; --green: #dfeee5;
+      --shadow: 0 22px 60px rgba(25, 36, 57, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); background: var(--paper);
+      font-family: 'DM Sans', sans-serif;
+      background-image: radial-gradient(circle at 8% 8%, rgba(226,218,202,.38), transparent 28%),
+                        radial-gradient(circle at 95% 35%, rgba(219,222,239,.5), transparent 30%);
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { max-width: 1180px; margin: auto; padding: 28px 28px 12px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:700; letter-spacing:-.4px; }
+    .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:13px; color:#fff; background:var(--navy); font-size:18px; }
+    .brand small { display:block; color:var(--muted); font-weight:500; letter-spacing:1.8px; font-size:9px; margin-top:2px; }
+    .local-pill { font-size:12px; color:#647087; border:1px solid var(--line); border-radius:99px; padding:9px 13px; background:rgba(255,255,255,.65); }
+    .hero { max-width:1180px; margin: auto; padding:62px 28px 38px; display:grid; grid-template-columns:1.05fr .95fr; gap:55px; align-items:center; }
+    .eyebrow { color:#a27d4e; text-transform:uppercase; letter-spacing:2.6px; font-size:10px; font-weight:700; display:flex; align-items:center; gap:9px; }
+    .eyebrow:before { content:""; width:25px; height:1px; background:var(--gold); }
+    h1 { font:600 clamp(42px, 5.4vw, 68px)/1.08 'Playfair Display', serif; letter-spacing:-1.8px; margin:19px 0 17px; }
+    h1 em { color:#b48e5e; font-weight:500; }
+    .hero-copy { color:#738095; line-height:1.8; max-width:490px; font-size:14px; }
+    .hero-note { display:flex; align-items:center; gap:10px; color:#8b94a2; font-size:11px; margin-top:27px; }
+    .hero-note span { color:#b48e5e; font-size:16px; }
+    .visual { min-height:310px; position:relative; display:grid; place-items:center; }
+    .orbit { width:270px; height:270px; border:1px solid rgba(180,142,94,.25); border-radius:50%; position:absolute; }
+    .orbit:before,.orbit:after { content:""; position:absolute; border:1px solid rgba(180,142,94,.18); border-radius:50%; inset:19px; }
+    .orbit:after { inset:42px; }
+    .capsule-art { width:172px; height:218px; border-radius:86px; background:linear-gradient(145deg,#263650,#101b2d); box-shadow:0 28px 45px rgba(18,29,47,.25), inset 8px 0 18px rgba(255,255,255,.08); transform:rotate(13deg); position:relative; display:flex; align-items:center; justify-content:center; }
+    .capsule-art:before { content:""; position:absolute; top:0; width:100%; height:50%; border-radius:86px 86px 18px 18px; background:linear-gradient(145deg,#354760,#1c2a40); border-bottom:1px solid rgba(255,255,255,.16); }
+    .capsule-art:after { content:"✦"; position:absolute; color:#e2c28e; font-size:34px; text-shadow:0 0 24px rgba(226,194,142,.55); }
+    .orbit-star { position:absolute; color:#c3a174; font-size:19px; }
+    .star-one { top:35px; right:16%; }.star-two { bottom:34px; left:14%; font-size:13px; }.star-three { top:62px; left:12%; font-size:11px; }
+    .float-label { position:absolute; right:0; bottom:26px; background:#fff; border:1px solid #eeece6; border-radius:14px; padding:12px 15px; box-shadow:var(--shadow); font-size:11px; color:#768195; }
+    .float-label strong { display:block; color:var(--ink); font-size:13px; margin-bottom:3px; }
+    .main { max-width:1180px; margin:auto; padding:0 28px 70px; display:grid; grid-template-columns:1.02fr .98fr; gap:22px; align-items:start; }
+    .panel { background:rgba(255,255,255,.86); border:1px solid rgba(231,230,224,.9); border-radius:22px; box-shadow:var(--shadow); padding:27px; }
+    .panel-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px; gap:12px; }
+    .panel h2 { font:600 23px 'Playfair Display',serif; margin:0 0 5px; }
+    .sub { color:#8b94a2; font-size:11px; line-height:1.6; }
+    .step { font-size:10px; color:#a27d4e; background:#f7f1e7; border-radius:99px; padding:7px 10px; white-space:nowrap; letter-spacing:.7px; }
+    label { display:block; font-size:11px; font-weight:700; color:#566176; margin:18px 0 8px; }
+    input, textarea { width:100%; border:1px solid #e8e9eb; border-radius:12px; padding:13px 14px; background:#fcfcfb; color:var(--ink); outline:none; transition:.2s; font-size:13px; }
+    input:focus, textarea:focus { border-color:#c4a477; box-shadow:0 0 0 3px rgba(196,164,119,.13); }
+    textarea { min-height:145px; resize:vertical; line-height:1.7; }
+    .field-hint { text-align:right; color:#a0a7b1; font-size:10px; margin-top:6px; }
+    .date-wrap { position:relative; }
+    input[type="date"] { color:#58657a; }
+    .privacy { display:flex; align-items:flex-start; gap:9px; color:#8992a0; font-size:10px; line-height:1.55; margin:17px 0 19px; }
+    .privacy span { color:#b18a58; font-size:14px; }
+    .primary { width:100%; border:0; border-radius:12px; background:var(--navy); color:#fff; padding:14px 18px; font-weight:600; font-size:12px; box-shadow:0 8px 18px rgba(23,36,58,.15); transition:.2s; }
+    .primary:hover { transform:translateY(-1px); background:#243650; }
+    .secondary { border:1px solid #e7e8eb; background:#fff; color:#657187; padding:8px 11px; border-radius:9px; font-size:10px; }
+    .secondary:hover { border-color:#c8b18e; color:#9b784c; }
+    .capsule-list { display:flex; flex-direction:column; gap:12px; }
+    .empty { min-height:255px; border:1px dashed #e4e4e1; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:25px; color:#9aa2ad; }
+    .empty-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:16px; background:#f4f2ed; color:#b18a58; font-size:21px; margin-bottom:13px; }
+    .empty strong { color:#687387; font:600 17px 'Playfair Display',serif; margin-bottom:6px; }
+    .empty p { font-size:11px; line-height:1.6; max-width:220px; margin:0; }
+    .capsule-card { border:1px solid #ecebe7; border-radius:15px; padding:16px; background:#fff; }
+    .card-top { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .card-title { font:600 16px 'Playfair Display',serif; }
+    .status { font-size:9px; border-radius:99px; padding:6px 9px; white-space:nowrap; background:#f5f0e7; color:#a27d4e; }
+    .status.open { background:#e8f3eb; color:#538267; }
+    .card-date { color:#98a0ac; font-size:10px; margin-top:6px; }
+    .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:15px 0 12px; }
+    .time-unit { background:#f7f7f5; border-radius:9px; text-align:center; padding:10px 4px 8px; }
+    .time-unit strong { display:block; font:600 19px 'Playfair Display',serif; color:#26344b; }
+    .time-unit small { display:block; color:#9ba2ad; font-size:8px; text-transform:uppercase; letter-spacing:1px; margin-top:3px; }
+    .locked-note { color:#8992a0; font-size:10px; line-height:1.6; }
+    .message-hidden { background:#f8f7f3; border-radius:10px; padding:13px; color:#9ba2ad; font-size:11px; text-align:center; }
+    .message-content { white-space:pre-wrap; color:#5d687a; font-size:12px; line-height:1.8; background:#faf9f6; padding:14px; border-radius:10px; margin-top:13px; }
+    .card-actions { display:flex; justify-content:flex-end; margin-top:12px; }
+    .delete { color:#a4aab3; border:0; background:none; font-size:10px; padding:5px; }
+    .delete:hover { color:#b35e5e; }
+    footer { text-align:center; color:#a0a6af; font-size:10px; padding:0 20px 28px; letter-spacing:.4px; }
+    footer strong { color:#8d775b; font-weight:700; }
+    .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#17243a; color:white; border-radius:99px; padding:12px 18px; font-size:11px; box-shadow:var(--shadow); transition:.25s; z-index:5; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:800px) { .hero { grid-template-columns:1fr; gap:10px; padding-top:45px; } .hero-copy { max-width:600px; } .visual { min-height:260px; } .main { grid-template-columns:1fr; } }
+    @media(max-width:520px) { .topbar { padding:18px 18px 5px; } .local-pill { font-size:9px; padding:8px 10px; } .hero { padding:40px 20px 25px; } h1 { font-size:45px; } .visual { min-height:230px; } .orbit { width:220px; height:220px; } .capsule-art { width:135px; height:175px; } .main { padding:0 14px 45px; gap:15px; } .panel { padding:20px 17px; border-radius:18px; } .panel h2 { font-size:21px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✦</div><div>dear tomorrow<small>A LITTLE NOTE THROUGH TIME</small></div></div>
+    <div class="local-pill">⌁ &nbsp; Saved on this device</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A moment for your future self</div>
+      <h1>Write today.<br>Meet it <em>tomorrow.</em></h1>
+      <p class="hero-copy">Some thoughts deserve a little time capsule of their own. Leave a note for the person you're becoming, choose when it can be opened, and let time do its thing.</p>
+      <div class="hero-note"><span>✧</span> Your words, waiting for the right moment.</div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="orbit"></div><span class="orbit-star star-one">✦</span><span class="orbit-star star-two">✧</span><span class="orbit-star star-three">·</span>
+      <div class="capsule-art"></div>
+      <div class="float-label"><strong>A note from the past</strong>Just for future you ✨</div>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Create a time capsule</h2><div class="sub">Put a little piece of today somewhere safe.</div></div>
+        <div class="step">01 / CREATE</div>
+      </div>
+      <form id="capsuleForm">
+        <label for="title">Give your capsule a name</label>
+        <input id="title" maxlength="55" placeholder="e.g. To the person I'll become" required />
+        <label for="message">Your message to the future</label>
+        <textarea id="message" maxlength="5000" placeholder="What do you want your future self to remember? Write it all down..." required></textarea>
+        <div class="field-hint"><span id="charCount">0</span> / 5,000 characters</div>
+        <label for="unlockDate">When should this message unlock?</label>
+        <div class="date-wrap"><input id="unlockDate" type="date" required /></div>
+        <div class="privacy"><span>♧</span><div>Your capsules are stored locally in this browser. They won't sync across devices, and clearing browser data may erase them.</div></div>
+        <button class="primary" type="submit">Seal my time capsule &nbsp; ↗</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Your time capsules</h2><div class="sub">A collection of notes from who you are today.</div></div>
+        <div class="step">02 / WAIT</div>
+      </div>
+      <div id="capsuleList" class="capsule-list"></div>
+    </section>
+  </main>
+  <footer>Made for the moments still to come &nbsp;·&nbsp; <strong>Powered by Codyza.</strong></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'dearTomorrowCapsules';
+    const form = document.getElementById('capsuleForm');
+    const titleInput = document.getElementById('title');
+    const messageInput = document.getElementById('message');
+    const dateInput = document.getElementById('unlockDate');
+    const list = document.getElementById('capsuleList');
+    const charCount = document.getElementById('charCount');
+    const toast = document.getElementById('toast');
+
+    // Use local calendar dates so the date picker matches the user's timezone.
+    const localToday = () => {
+      const now = new Date();
+      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+      return local.toISOString().slice(0, 10);
+    };
+    dateInput.min = localToday();
+
+    function getCapsules() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch { return []; }
+    }
+    function saveCapsules(capsules) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(capsules));
+    }
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      }[char]));
+    }
+    function unlockTime(dateString) {
+      const [year, month, day] = dateString.split('-').map(Number);
+      // Unlock at the start of the selected date in the user's local timezone.
+      return new Date(year, month - 1, day, 0, 0, 0, 0).getTime();
+    }
+    function formatDate(dateString) {
+      return new Date(`${dateString}T12:00:00`).toLocaleDateString(undefined, {
+        year:'numeric', month:'long', day:'numeric'
+      });
+    }
+    function remainingParts(target) {
+      let diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000); diff %= 86400000;
+      const hours = Math.floor(diff / 3600000); diff %= 3600000;
+      const minutes = Math.floor(diff / 60000); diff %= 60000;
+      const seconds = Math.floor(diff / 1000);
+      return [days, hours, minutes, seconds];
+    }
+    function render() {
+      const capsules = getCapsules().sort((a,b) => a.unlockAt - b.unlockAt);
+      if (!capsules.length) {
+        list.innerHTML = `<div class="empty"><div class="empty-icon">✧</div><strong>Your future is a blank page.</strong><p>Your first time capsule will appear here after you seal it.</p></div>`;
+        return;
+      }
+      list.innerHTML = capsules.map(capsule => {
+        const unlocked = Date.now() >= capsule.unlockAt;
+        const parts = remainingParts(capsule.unlockAt);
+        const timeHTML = parts.map((value, index) => `<div class="time-unit"><strong>${String(value).padStart(2,'0')}</strong><small>${['Days','Hours','Mins','Secs'][index]}</small></div>`).join('');
+        return `<article class="capsule-card" data-id="${escapeHTML(capsule.id)}">
+          <div class="card-top"><div class="card-title">${escapeHTML(capsule.title)}</div><span class="status ${unlocked ? 'open' : ''}">${unlocked ? '✦ Unlocked' : '⌑ Sealed'}</span></div>
+          <div class="card-date">${unlocked ? 'Unlocked' : 'Opens'} ${escapeHTML(formatDate(capsule.date))}</div>
+          ${unlocked ? `<div class="message-content">${escapeHTML(capsule.message)}</div>` : `<div class="countdown">${timeHTML}</div><div class="message-hidden">🔒 &nbsp; This message is sealed until its unlock date.</div>`}
+          <div class="card-actions"><button class="delete" type="button" data-delete="${escapeHTML(capsule.id)}" aria-label="Delete ${escapeHTML(capsule.title)}">Delete capsule ×</button></div>
+        </article>`;
+      }).join('');
+    }
+    function showToast(message) {
+      toast.textContent = message; toast.classList.add('show');
+      window.setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+    messageInput.addEventListener('input', () => {
+      charCount.textContent = messageInput.value.length;
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const title = titleInput.value.trim();
+      const message = messageInput.value.trim();
+      const date = dateInput.value;
+      if (!title || !message || !date) return;
+      if (date < localToday()) {
+        showToast('Choose today or a future date to seal your note.');
+        return;
+      }
+      const capsules = getCapsules();
+      capsules.push({
+        id: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`),
+        title, message, date, unlockAt: unlockTime(date), createdAt: Date.now()
+      });
+      saveCapsules(capsules);
+      form.reset(); charCount.textContent = '0'; dateInput.min = localToday();
+      render(); showToast('Your time capsule has been sealed ✨');
+    });
+    list.addEventListener('click', event => {
+      const button = event.target.closest('[data-delete]');
+      if (!button) return;
+      const id = button.dataset.delete;
+      saveCapsules(getCapsules().filter(capsule => capsule.id !== id));
+      render(); showToast('Time capsule deleted.');
+    });
+    render();
+    // Refresh countdowns and automatically reveal notes when their date arrives.
+    window.setInterval(render, 1000);
+  </script>
+</body>
+</html>
